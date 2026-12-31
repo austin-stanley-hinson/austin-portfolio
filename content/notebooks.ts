@@ -15,7 +15,7 @@ export const notebooks: Notebook[] = [
     title: "Linear Algebra",
     subject: "Mathematics",
     author: "Otto Bretscher",
-    description: "Reading notes on Otto Bretscher's Linear Algebra with Applications.",
+    description: "Notes on linear algebra, starting from systems of equations.",
     chapters: [
       {
         number: 1,
