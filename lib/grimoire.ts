@@ -4,7 +4,8 @@ import { writeups } from "@/content/writeups";
 import { bookshelf } from "@/content/bookshelf";
 import { education, experience, site } from "@/content/site";
 import { notes, projects } from "@/content/knowledge";
-import type { Writeup } from "@/content/types";
+import { notebooks } from "@/content/notebooks";
+import type { NoteChapter, NoteSection, Writeup } from "@/content/types";
 
 // Single read path for all grimoire content. Pages and API routes both go
 // through here, so the source (files today) can change without touching UI.
@@ -93,4 +94,41 @@ export function formatDate(iso: string) {
     month: "long",
     year: "numeric",
   });
+}
+
+// ---- Notes ----
+
+export function getNotebooks() {
+  return notebooks;
+}
+
+export function getNotebook(slug: string) {
+  return notebooks.find((n) => n.slug === slug);
+}
+
+// "1.1" -> "1-1", used in URLs and file names.
+export function noteSectionSlug(number: string) {
+  return number.replace(/\./g, "-");
+}
+
+export type PlacedNoteSection = NoteSection & { slug: string; chapter: NoteChapter };
+
+// Every section of a notebook in reading order, each with its chapter.
+export function getNoteSections(notebookSlug: string): PlacedNoteSection[] {
+  const chapters = getNotebook(notebookSlug)?.chapters ?? [];
+  return chapters.flatMap((chapter) =>
+    chapter.sections.map((s) => ({ ...s, slug: noteSectionSlug(s.number), chapter })),
+  );
+}
+
+const NOTES_DIR = path.join(process.cwd(), "content", "notes");
+
+// Returns a section's markdown, or null if it isn't listed or has no file.
+export async function getNoteBody(notebookSlug: string, sectionSlug: string): Promise<string | null> {
+  if (!getNoteSections(notebookSlug).some((s) => s.slug === sectionSlug)) return null;
+  try {
+    return await fs.readFile(path.join(NOTES_DIR, notebookSlug, `${sectionSlug}.md`), "utf8");
+  } catch {
+    return null;
+  }
 }

@@ -8,6 +8,7 @@ const links = [
   { name: "home", href: "/" },
   { name: "bookshelf", href: "/bookshelf" },
   { name: "writeups", href: "/writeups" },
+  { name: "notes", href: "/notes" },
 ];
 
 const SiteHeader = () => {
