@@ -379,3 +379,64 @@ html{
   }
   .quill-ink-1, .quill-ink-2 { stroke-dashoffset: 0; }
 }
+
+/* ---- Notes (app/notes) ---- */
+
+/* Display math scrolls sideways on narrow screens instead of overflowing */
+.note-body .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+.note-body .katex { font-size: 1.05em; }
+
+/* Exercises and reflections: collapsed <details> blocks */
+.note-body details {
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-page-deep) 45%, transparent);
+  padding: 0 1.1em;
+}
+.note-body details + details { margin-top: 0.8em; }
+.note-body summary {
+  cursor: pointer;
+  padding: 0.7em 0;
+  font-weight: 600;
+  color: var(--color-ink);
+  list-style: none;
+}
+.note-body summary::-webkit-details-marker { display: none; }
+.note-body summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1.1em;
+  color: var(--color-seal);
+  transition: transform 150ms;
+}
+.note-body details[open] summary::before { transform: rotate(90deg); }
+.note-body summary:focus-visible { outline: 2px solid var(--color-seal); outline-offset: 2px; }
+.note-body details[open] { padding-bottom: 1em; }
+.note-body details > * + * { margin-top: 1em; }
+.note-body details h3 { margin-top: 1.2em; }
+
+/* Where an Excalidraw drawing will go */
+.note-body figure.illustration-placeholder {
+  border: 1px dashed var(--color-rule);
+  border-radius: 4px;
+  padding: 1.4em 1.2em;
+}
+.note-body .illustration-placeholder figcaption {
+  margin: 0;
+  white-space: pre-line;
+}
+
+/* Illustrations keep their drawn size and aspect ratio, shrinking to fit
+   narrow screens instead of stretching to the column width */
+.note-body figure { text-align: center; }
+.note-body figure a { display: inline-block; max-width: 100%; }
+.note-body figure img { width: auto; max-width: 100%; height: auto; margin-inline: auto; }
+
+/* Sub-headings inside exercises (cases, systems, takeaways) */
+.note-body h4 {
+  font-weight: 600;
+  font-style: italic;
+  color: var(--color-ink);
+  margin-top: 1.4em;
+}
+.note-body details h3 + * { margin-top: 0.6em; }

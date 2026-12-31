@@ -63,3 +63,31 @@ export type Project = {
   stack: string[];
   links: { label: string; href: string }[];
 };
+
+// A section of a notebook. Its markdown lives at
+// content/notes/<notebook slug>/<number with "." as "-">.md, e.g. 1-1.md.
+export type NoteSection = {
+  // "1.1"
+  number: string;
+  title: string;
+};
+
+export type NoteChapter = {
+  number: number;
+  title: string;
+  sections: NoteSection[];
+};
+
+// A body of notes on one book or subject. Either written here as markdown
+// (chapters) or kept elsewhere, such as a Google Doc (href).
+export type Notebook = {
+  slug: string;
+  title: string;
+  subject: "Mathematics" | "Computer Science";
+  author?: string;
+  description: string;
+  // Set for notes kept off-site; the notebook then links out instead of
+  // having pages here.
+  href?: string;
+  chapters?: NoteChapter[];
+};

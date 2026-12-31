@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="300" viewBox="0 0 470 300" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+</defs>
+<rect width="470" height="300" fill="#f7f2e7"/>
+<text x="25" y="37" fill="#263449" font-size="22">Matrix anatomy: 2 rows × 3 columns</text>
+<text x="170" y="82" fill="#6b7280" font-size="14" text-anchor="middle">col 1</text>
+<text x="230" y="82" fill="#6b7280" font-size="14" text-anchor="middle">col 2</text>
+<text x="290" y="82" fill="#6b7280" font-size="14" text-anchor="middle">col 3</text>
+<text x="60" y="128" fill="#6b7280" font-size="14">row 1</text>
+<text x="60" y="173" fill="#6b7280" font-size="14">row 2</text>
+<text x="170" y="130" fill="#263449" font-size="32" text-anchor="middle">2</text>
+<text x="230" y="130" fill="#263449" font-size="32" text-anchor="middle">4</text>
+<text x="290" y="130" fill="#263449" font-size="32" text-anchor="middle">6</text>
+<text x="170" y="175" fill="#263449" font-size="32" text-anchor="middle">1</text>
+<text x="230" y="175" fill="#263449" font-size="32" text-anchor="middle">3</text>
+<text x="290" y="175" fill="#263449" font-size="32" text-anchor="middle">5</text>
+<polyline points="150.2,92 141.2,92 141.2,184.6 150.2,184.6" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="309.8,92 318.8,92 318.8,184.6 309.8,184.6" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="170" cy="118" rx="22" ry="24" fill="none" stroke="#0f766e" stroke-width="2"/>
+<ellipse cx="230" cy="163" rx="22" ry="24" fill="none" stroke="#0f766e" stroke-width="2"/>
+<ellipse cx="230" cy="118" rx="22" ry="24" fill="none" stroke="#be123c" stroke-width="2"/>
+<text x="25" y="238" fill="#be123c" font-size="20">a₁₂ = 4: row 1, column 2</text>
+<text x="25" y="272" fill="#0f766e" font-size="20">Main diagonal: a₁₁ = 2, a₂₂ = 3</text>
+</svg>

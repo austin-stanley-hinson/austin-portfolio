@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="225" viewBox="0 0 600 225" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a263449" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#263449"/></marker>
+</defs>
+<rect width="600" height="225" fill="#f7f2e7"/>
+<text x="25" y="37" fill="#263449" font-size="22">From equations to an augmented matrix</text>
+<text x="35" y="115" fill="#263449" font-size="26">x + 2y = 5</text>
+<text x="35" y="155" fill="#263449" font-size="26">3x + 4y = 11</text>
+<polyline points="245,128 335,128" fill="none" stroke="#263449" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a263449)"/>
+<text x="390" y="116" fill="#2563eb" font-size="26" text-anchor="middle">1</text>
+<text x="440" y="116" fill="#2563eb" font-size="26" text-anchor="middle">2</text>
+<text x="515" y="116" fill="#0f766e" font-size="26" text-anchor="middle">5</text>
+<text x="390" y="156" fill="#2563eb" font-size="26" text-anchor="middle">3</text>
+<text x="440" y="156" fill="#2563eb" font-size="26" text-anchor="middle">4</text>
+<text x="515" y="156" fill="#0f766e" font-size="26" text-anchor="middle">11</text>
+<polyline points="375.6,84 366.6,84 366.6,163.8 375.6,163.8" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="529.4,84 538.4,84 538.4,163.8 529.4,163.8" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="477.5,88 477.5,159.8" fill="none" stroke="#263449" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="415" y="198" fill="#2563eb" font-size="17" text-anchor="middle">coefficients</text>
+<text x="515" y="198" fill="#0f766e" font-size="17" text-anchor="middle">constants</text>
+</svg>

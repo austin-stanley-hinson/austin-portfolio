@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a263449" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#263449"/></marker>
+</defs>
+<rect width="600" height="300" fill="#f7f2e7"/>
+<text x="25" y="37" fill="#263449" font-size="22">Echelon form and reduced echelon form</text>
+<text x="60" y="92" fill="#2563eb" font-size="20">REF</text>
+<text x="380" y="92" fill="#0f766e" font-size="20">RREF</text>
+<text x="70" y="140" fill="#263449" font-size="28" text-anchor="middle">1</text>
+<text x="120" y="140" fill="#263449" font-size="28" text-anchor="middle">2</text>
+<text x="170" y="140" fill="#263449" font-size="28" text-anchor="middle">3</text>
+<text x="70" y="182" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="120" y="182" fill="#263449" font-size="28" text-anchor="middle">1</text>
+<text x="170" y="182" fill="#263449" font-size="28" text-anchor="middle">4</text>
+<text x="70" y="224" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="120" y="224" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="170" y="224" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<polyline points="53.8,106 44.8,106 44.8,232.4 53.8,232.4" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="186.2,106 195.2,106 195.2,232.4 186.2,232.4" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="70" cy="130" rx="16" ry="19" fill="none" stroke="#be123c" stroke-width="2"/>
+<ellipse cx="120" cy="172" rx="16" ry="19" fill="none" stroke="#be123c" stroke-width="2"/>
+<polyline points="48,152 95,152 95,194 195,194" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="390" y="140" fill="#263449" font-size="28" text-anchor="middle">1</text>
+<text x="440" y="140" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="490" y="140" fill="#263449" font-size="28" text-anchor="middle">−5</text>
+<text x="390" y="182" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="440" y="182" fill="#263449" font-size="28" text-anchor="middle">1</text>
+<text x="490" y="182" fill="#263449" font-size="28" text-anchor="middle">4</text>
+<text x="390" y="224" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="440" y="224" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<text x="490" y="224" fill="#263449" font-size="28" text-anchor="middle">0</text>
+<polyline points="373.8,106 364.8,106 364.8,232.4 373.8,232.4" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="506.2,106 515.2,106 515.2,232.4 506.2,232.4" fill="none" stroke="#263449" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="390" cy="130" rx="16" ry="19" fill="none" stroke="#be123c" stroke-width="2"/>
+<ellipse cx="440" cy="172" rx="16" ry="19" fill="none" stroke="#be123c" stroke-width="2"/>
+<polyline points="368,152 415,152 415,194 515,194" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="250,160 330,160" fill="none" stroke="#263449" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a263449)"/>
+<text x="290" y="222" fill="#6b7280" font-size="14" text-anchor="middle">zero rows</text>
+<text x="25" y="282" fill="#263449" font-size="19">Pivot columns: 1 and 2. Column 3 has no pivot.</text>
+</svg>

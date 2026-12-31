@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="670" height="505" viewBox="0 0 670 505" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+</defs>
+<rect width="670" height="505" fill="#f7f2e7"/>
+<text x="25" y="37" fill="#263449" font-size="22">Common intersections of planes</text>
+<text x="35" y="100" fill="#263449" font-size="20">A line</text>
+<polyline points="35,195 205,195 275,140 105,140 35,195" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="120,120 190,80 190,225 120,265 120,120" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="120,195 190,140" fill="none" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="385" y="100" fill="#263449" font-size="20">A point</text>
+<polyline points="385,195 555,195 625,140 455,140 385,195" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="470,120 540,80 540,225 470,265 470,120" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="470,195 540,140" fill="none" stroke="#be123c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polyline points="400,130 590,225 590,270 400,175 400,130" fill="none" stroke="#263449" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="511" cy="163" r="6" fill="#be123c"/>
+<text x="35" y="330" fill="#263449" font-size="20">Coincident planes</text>
+<polyline points="35,425 205,425 275,370 105,370 35,425" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155" y="404" fill="#0f766e" font-size="16" text-anchor="middle">same plane</text>
+<text x="385" y="330" fill="#263449" font-size="20">No common intersection</text>
+<polyline points="385,425 555,425 625,370 455,370 385,425" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="385,480 555,480 625,425 455,425 385,480" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

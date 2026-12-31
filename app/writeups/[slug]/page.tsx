@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import React from "react";
-import ReactMarkdown, { type Components } from "react-markdown";
-import rehypeHighlight from "rehype-highlight";
-import remarkGfm from "remark-gfm";
 import Mark from "@/components/Grimoire/Mark";
+import Prose from "@/components/Grimoire/Prose";
 import {
   formatDate,
   getWriteup,
   getWriteupBody,
   getWriteups,
   readingMinutes,
-  slugify,
   writeupSections,
 } from "@/lib/grimoire";
 
@@ -27,33 +23,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!writeup) return {};
   return { title: writeup.title, description: writeup.summary };
 }
-
-function textOf(node: React.ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(textOf).join("");
-  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return textOf(node.props.children);
-  return "";
-}
-
-// h2s get ids so the contents list can link to them. An image on its own
-// line becomes a figure, with its markdown title as the caption.
-const components: Components = {
-  h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
-  p: ({ node, children }) => {
-    const only = node?.children.length === 1 ? node.children[0] : undefined;
-    if (only?.type === "element" && only.tagName === "img") return <>{children}</>;
-    return <p>{children}</p>;
-  },
-  img: ({ src, alt, title }) => (
-    <figure>
-      <a href={typeof src === "string" ? src : undefined} target="_blank" rel="noopener noreferrer">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={typeof src === "string" ? src : undefined} alt={alt ?? ""} loading="lazy" />
-      </a>
-      {title && <figcaption>{title}</figcaption>}
-    </figure>
-  ),
-};
 
 export default async function WriteupPage({ params }: Props) {
   const { slug } = await params;
@@ -106,9 +75,7 @@ export default async function WriteupPage({ params }: Props) {
             </nav>
           )}
           <div className="writeup-body mt-10 text-ink-soft">
-            <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeHighlight]} components={components}>
-              {body}
-            </ReactMarkdown>
+            <Prose>{body}</Prose>
           </div>
         </div>
       ) : (

@@ -66,8 +66,9 @@ export default function BookshelfPage() {
                                 {i > 0 && <span className="text-faded/60" aria-hidden="true">·</span>}
                                 <a
                                   href={e.links[k]}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
+                                  {...(e.links[k]?.startsWith("/")
+                                    ? {}
+                                    : { target: "_blank", rel: "noopener noreferrer" })}
                                   className={`ink-link ${k === "notes" ? "text-seal" : "text-faded"}`}
                                 >
                                   {k}

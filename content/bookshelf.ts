@@ -1,7 +1,8 @@
 import type { ShelfSection } from "./types";
 
 // Readings, tools, and concepts, each linking to where to get it and, once
-// written, to my own notes (Google Docs) under `notes`.
+// written, to my own notes under `notes`: a /notes/... path for notes on
+// this site, or a Google Docs link.
 //
 // Entry shape:
 //   {
@@ -78,6 +79,7 @@ export const bookshelf: ShelfSection[] = [
         links: {
           source:
             "https://www.pearson.com/en-us/subject-catalog/p/linear-algebra-with-applications-classic-version/P200000006131/9780135162972",
+          notes: "/notes/linear-algebra",
         },
         comment:
           "All things matrices!!! And all the places they quietly show up in computing.",
