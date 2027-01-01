@@ -2,6 +2,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import {
   getBookshelf,
   getKnowledge,
+  getNotebooks,
+  getNoteSections,
   getProfile,
   getWriteupBody,
   getWriteups,
@@ -10,7 +12,7 @@ import {
 export const runtime = "nodejs";
 
 // "Ask me about Austin": answers questions grounded in the grimoire itself
-// (profile, writeups, bookshelf) plus the background in content/knowledge.ts,
+// (profile, writeups, bookshelf, notes) plus the background in content/knowledge.ts,
 // so it stays current as content is added. Every response is a plain-text
 // stream so the chat panel can show the answer as it's written. Without an
 // API key it streams a short fallback.
@@ -31,9 +33,9 @@ const GUIDELINES = [
   "Answer visitors' questions about Austin warmly and briefly: usually 2-4 sentences, longer only when someone asks for detail (how a project works, what he did in a role). Most visitors are recruiters, engineers, or classmates, so lead with the concrete: what he built, with what, and the result, and point to the link that proves it.",
   "Use only the facts below. If the answer isn't there, say you don't know and suggest emailing him; never invent details, dates, metrics, employers, grades, or contact information. When two facts seem to conflict, prefer the Experience section.",
   "Don't discuss or guess at personal background that isn't listed, such as where he's from, nationality, visa or work authorization, age, or family. Say that's best asked directly and give his email.",
-  "On the bookshelf, a comment is a line or two Austin wrote about the book; study notes are separate, longer Google Docs, and only exist where a link is listed.",
+  "On the bookshelf, a comment is a line or two Austin wrote about the book. Study notes are separate: longer pages on the site's notes section, organized by notebook, chapter, and section, and written in Austin's own words. They exist only for the notebooks and sections listed under Notes below, so don't claim notes on anything else. You only have their titles, so describe what a section covers from its title and link to it rather than explaining its contents.",
   "Writeups marked \"still being written\" have no content yet: describe them from their summary and say the full writeup is coming.",
-  "Refer to pages by name (home, writeups, bookshelf) and give full URLs from the list below.",
+  "Refer to pages by name (home, writeups, bookshelf, notes) and give full URLs from the list below.",
   "Reply in plain text only: no Markdown, so no asterisks, headings, bullet lists, or [text](url) links. When you share a link, write the full URL.",
 ];
 
@@ -45,14 +47,15 @@ async function buildSystemPrompt() {
   const bodies = await Promise.all(writeups.map((w) => getWriteupBody(w.slug)));
 
   const lines = [
-    `You are the guide to ${site.name}'s portfolio site (${site.url}), a notebook of project writeups and a bookshelf of what he's studying, with his notes.`,
+    `You are the guide to ${site.name}'s portfolio site (${site.url}), a notebook of project writeups, a bookshelf of what he's studying, and his study notes.`,
     "",
     ...GUIDELINES,
     "",
     "## Pages",
     `- home: ${site.url} (intro, what he's learning now, experience)`,
     `- writeups: ${site.url}/writeups (one per project he's built)`,
-    `- bookshelf: ${site.url}/bookshelf (textbooks, math, tools, and concepts, with his notes)`,
+    `- bookshelf: ${site.url}/bookshelf (textbooks, math, tools, and concepts, linked to his notes where they exist)`,
+    `- notes: ${site.url}/notes (his study notes, section by section)`,
     "",
     "## Profile",
     `${site.name} studies ${education.degree} at ${education.school}, graduating ${education.graduation}.`,
@@ -90,11 +93,23 @@ async function buildSystemPrompt() {
         : s.entries.map((e) => {
             const status = e.current ? "studying now" : e.status ? SHELF_STATUS[e.status] : null;
             const notesLink = e.links.notes
-              ? ` Study notes: ${e.links.notes}`
+              ? ` Study notes: ${e.links.notes.startsWith("/") ? site.url + e.links.notes : e.links.notes}`
               : " No study notes posted yet.";
             return `- ${s.title}: ${e.title}${e.author ? ` by ${e.author}` : ""}${status ? ` (${status})` : ""}.${e.comment ? ` His comment on the shelf: "${e.comment}"` : ""}${notesLink}`;
           })
     ),
+    "",
+    "## Notes",
+    ...getNotebooks().map((n) => {
+      const url = n.href ?? `${site.url}/notes/${n.slug}`;
+      const credit = n.source ? ` Read alongside ${n.source.title} by ${n.source.authors}.` : "";
+      const sections = n.href
+        ? ""
+        : getNoteSections(n.slug)
+            .map((s) => `\n  - ${s.label}: ${site.url}/notes/${n.slug}/${s.slug}`)
+            .join("");
+      return `- ${n.title} (${n.subject}): ${n.description}${credit} ${url}${sections}`;
+    }),
   ];
   return lines.join("\n");
 }
@@ -110,7 +125,7 @@ const REFUSAL =
   "I can't help with that one. Try asking about Austin's projects or what he's studying.";
 
 const FALLBACK =
-  "The live guide isn't available right now. The short version: Austin studies Computer Science and Mathematics at Colby College and writes about the systems he builds. Browse the writeups and bookshelf, or email him directly.";
+  "The live guide isn't available right now. The short version: Austin studies Computer Science and Mathematics at Colby College and writes about the systems he builds. Browse the writeups, bookshelf, and notes, or email him directly.";
 
 export async function POST(req: Request) {
   let messages: Anthropic.MessageParam[] = [];

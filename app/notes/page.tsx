@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "My notes on the math and computer science I'm learning, written as I go.",
 };
 
-const SUBJECTS: Notebook["subject"][] = ["Mathematics", "Computer Science"];
+const SUBJECTS: Notebook["subject"][] = ["Computer Science", "Mathematics"];
 
 export default function NotesPage() {
   const notebooks = getNotebooks();
@@ -32,7 +32,7 @@ export default function NotesPage() {
               <SectionTitle size="lg">{subject}</SectionTitle>
               <ul className="space-y-6">
                 {shelf.map((n) => {
-                  const count = getNoteSections(n.slug).length;
+                  const count = getNoteSections(n.slug).filter((s) => !s.master).length;
                   return (
                     <li key={n.slug}>
                       <div className="flex items-baseline gap-2">

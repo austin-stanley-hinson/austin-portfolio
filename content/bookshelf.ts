@@ -31,6 +31,7 @@ export const bookshelf: ShelfSection[] = [
         links: {
           source:
             "https://www.pearson.com/en-us/subject-catalog/p/computer-networking-a-top-down-approach/P200000013385/9780135429334",
+          notes: "/notes/computer-networking",
         },
         current: true,
         comment:

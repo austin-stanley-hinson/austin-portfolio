@@ -75,6 +75,9 @@ export type NoteSection = {
 export type NoteChapter = {
   number: number;
   title: string;
+  // A short revision page for the whole chapter, read before its sections.
+  // Its markdown lives at content/notes/<notebook slug>/<chapter>-master.md.
+  masterNotes?: boolean;
   sections: NoteSection[];
 };
 
@@ -86,6 +89,9 @@ export type Notebook = {
   subject: "Mathematics" | "Computer Science";
   author?: string;
   description: string;
+  // The main resource the notes were read alongside, credited once on the
+  // notebook page rather than in every section.
+  source?: { title: string; authors: string };
   // Set for notes kept off-site; the notebook then links out instead of
   // having pages here.
   href?: string;
