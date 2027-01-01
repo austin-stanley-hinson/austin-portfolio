@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const section = getNoteSections(notebookSlug).find((s) => s.slug === sectionSlug);
   if (!notebook || !section) return {};
   return {
-    title: `${section.number} ${section.title} · ${notebook.title}`,
+    title: `${section.label} · ${notebook.title}`,
     description: notebook.description,
   };
 }
@@ -56,12 +56,15 @@ export default async function NoteSectionPage({ params }: Props) {
             {notebook.title}
           </Link>{" "}
           · chapter {section.chapter.number}
+          {section.master && " · master notes"}
         </p>
         <h1 className="mt-2 font-display text-5xl font-medium leading-tight text-ink">
-          <span className="text-seal">{section.number}</span> {section.title}
+          <span className="text-seal">{section.number}</span>{" "}
+          {section.master ? section.chapter.title : section.title}
         </h1>
         <p className="mt-3 font-sans text-sm text-faded">
-          {notebook.description} · {readingMinutes(body)} min read
+          {section.master ? "The whole chapter, for quick revision" : notebook.description} ·{" "}
+          {readingMinutes(body)} min read
         </p>
         <div className="flourish mt-8">
           <Mark className="h-4 w-4" />
@@ -90,14 +93,14 @@ export default async function NoteSectionPage({ params }: Props) {
         <nav aria-label="Sections" className="mt-16 flex justify-between gap-6 border-t border-rule pt-6 font-sans text-sm">
           {prev ? (
             <Link href={`/notes/${notebook.slug}/${prev.slug}`} className="ink-link text-faded">
-              ← {prev.number} {prev.title}
+              ← {prev.label}
             </Link>
           ) : (
             <span />
           )}
           {next && (
             <Link href={`/notes/${notebook.slug}/${next.slug}`} className="ink-link text-right text-faded">
-              {next.number} {next.title} →
+              {next.label} →
             </Link>
           )}
         </nav>

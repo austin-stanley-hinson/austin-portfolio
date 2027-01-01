@@ -220,6 +220,8 @@ html{
   padding: 0.06em 0.1em 0 0;
   color: var(--color-seal);
 }
+/* Master notes: the line under a heading that points to the detailed section */
+.writeup-body .note-detail { font-size: 0.9em; font-style: italic; color: var(--color-faded); }
 .writeup-body a { color: var(--color-seal); text-decoration: underline; text-underline-offset: 0.2em; }
 .writeup-body ul { list-style: disc; padding-left: 1.4em; }
 .writeup-body ol { list-style: decimal; padding-left: 1.4em; }
@@ -440,3 +442,52 @@ html{
   margin-top: 1.4em;
 }
 .note-body details h3 + * { margin-top: 0.6em; }
+
+/* Notes: headings get a short seal-colored bar so subtopics stand out when
+   scanning; top-level subheadings take the seal color. */
+.note-body > h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 2px;
+  margin-bottom: 0.55em;
+  background: var(--color-seal);
+}
+.note-body > h2 { color: var(--color-ink); }
+.note-body > h3 { color: var(--color-seal-deep); }
+
+/* Notes: the short fact each note opens with */
+.note-body .note-fact {
+  position: relative;
+  margin-top: 0;
+  padding: 1.6em 1.2em 0.9em;
+  border-left: 3px solid var(--color-seal);
+  border-radius: 0 6px 6px 0;
+  background: var(--color-page-deep);
+  font-size: 0.95em;
+  font-style: italic;
+  color: var(--color-ink);
+}
+.note-body .note-fact::before {
+  content: "random fact";
+  position: absolute;
+  top: 0.75em;
+  left: 1.25rem;
+  font-size: 0.9rem;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  color: var(--color-seal);
+}
+.note-body .note-fact > * + * { margin-top: 0.5em; }
+.note-body .note-fact a { color: var(--color-faded); font-size: 0.85em; font-style: normal; }
+.note-body .note-fact + * { margin-top: 2em; }
+
+/* Text diagrams and tables in notes should fit a phone screen; a table that
+   still doesn't fit scrolls inside its own box. */
+.table-scroll { overflow-x: auto; }
+@media (max-width: 480px) {
+  .note-body pre { font-size: 0.85rem; padding: 0.9em 1em; }
+  .note-body table { font-size: 0.85em; }
+  .note-body th, .note-body td { padding: 0.4em 0.3em; }
+}

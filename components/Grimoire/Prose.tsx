@@ -25,6 +25,12 @@ const components: Components = {
     if (only?.type === "element" && only.tagName === "img") return <>{children}</>;
     return <p>{children}</p>;
   },
+  // Wide tables scroll sideways inside their own box instead of widening the page.
+  table: ({ children }) => (
+    <div className="table-scroll">
+      <table>{children}</table>
+    </div>
+  ),
   img: ({ src, alt, title }) => (
     <figure>
       <a href={typeof src === "string" ? src : undefined} target="_blank" rel="noopener noreferrer">

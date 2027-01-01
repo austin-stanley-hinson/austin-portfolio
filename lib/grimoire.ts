@@ -72,8 +72,21 @@ export function writeupSections(body: string) {
   return sections;
 }
 
+// Counts the words a reader reads, leaving out display math, code blocks,
+// illustration notes, HTML tags, link targets and table rules, so
+// formula-heavy pages don't read as longer than they are. Inline math
+// counts as one word.
 export function readingMinutes(body: string) {
-  return Math.max(1, Math.round(body.split(/\s+/).length / 230));
+  const prose = body
+    .replace(/\$\$[\s\S]*?\$\$/g, " ")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/\$[^$\n]*\$/g, "x")
+    .replace(/<\/?[a-zA-Z][^<>]*>/g, " ")
+    .replace(/^\|[-| :]+\|$/gm, " ");
+  const words = prose.split(/\s+/).filter((w) => /\w/.test(w)).length;
+  return Math.max(1, Math.round(words / 230));
 }
 
 export function getBookshelf() {
@@ -111,14 +124,39 @@ export function noteSectionSlug(number: string) {
   return number.replace(/\./g, "-");
 }
 
-export type PlacedNoteSection = NoteSection & { slug: string; chapter: NoteChapter };
+export type PlacedNoteSection = NoteSection & {
+  slug: string;
+  chapter: NoteChapter;
+  // True for a chapter's master notes, which come before its sections.
+  master: boolean;
+  // How the page is named in links: "1.1 What Is the Internet?" or
+  // "Chapter 1 Master Notes".
+  label: string;
+};
 
-// Every section of a notebook in reading order, each with its chapter.
+// Every page of a notebook in reading order, each with its chapter: a
+// chapter's master notes first (if it has them), then its sections.
 export function getNoteSections(notebookSlug: string): PlacedNoteSection[] {
   const chapters = getNotebook(notebookSlug)?.chapters ?? [];
-  return chapters.flatMap((chapter) =>
-    chapter.sections.map((s) => ({ ...s, slug: noteSectionSlug(s.number), chapter })),
-  );
+  return chapters.flatMap((chapter) => {
+    const sections = chapter.sections.map((s) => ({
+      ...s,
+      slug: noteSectionSlug(s.number),
+      chapter,
+      master: false,
+      label: `${s.number} ${s.title}`,
+    }));
+    if (!chapter.masterNotes) return sections;
+    const master = {
+      number: String(chapter.number),
+      title: "Master Notes",
+      slug: `${chapter.number}-master`,
+      chapter,
+      master: true,
+      label: `Chapter ${chapter.number} Master Notes`,
+    };
+    return [master, ...sections];
+  });
 }
 
 const NOTES_DIR = path.join(process.cwd(), "content", "notes");
